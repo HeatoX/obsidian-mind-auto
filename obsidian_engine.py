@@ -225,21 +225,22 @@ def _probe_duration(p: Path) -> float:
 
 
 def mix_dark_cinema_audio(voice_mp3: Path, out_m4a: Path) -> Tuple[Path, float, float]:
-    """Mixes authoritative baritone voice with tense Hans-Zimmer-style dark cinema sub-drone & broadcast -14 LUFS mastering."""
+    """Mixes authoritative baritone voice with pulsing Hans-Zimmer dark minor-fifth underscore & -14 LUFS mastering."""
     v_dur = _probe_duration(voice_mp3)
     total_dur = v_dur + 2.5
     fade_st = max(1.0, total_dur - 3.0)
 
+    # Pulsing dark A1 (55Hz) + E2 (82.4Hz) cinematic minor fifth with slow breathing tremolo + warm room air
     fc = (
         f"[0:a]aresample=44100,adelay=400|400,"
-        f"equalizer=f=120:t=q:w=1.2:g=3.0,equalizer=f=3200:t=q:w=1.5:g=1.8[v];"
-        f"sine=frequency=55:sample_rate=44100:duration={total_dur:.2f},volume=0.045,lowpass=f=180,"
-        f"afade=t=in:st=0:d=2,afade=t=out:st={fade_st:.2f}:d=3[sub];"
-        f"sine=frequency=110.3:sample_rate=44100:duration={total_dur:.2f},volume=0.018,lowpass=f=240,"
-        f"afade=t=in:st=0:d=2,afade=t=out:st={fade_st:.2f}:d=3[pad];"
-        f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.018,lowpass=f=260,"
-        f"afade=t=in:st=0:d=2,afade=t=out:st={fade_st:.2f}:d=3[room];"
-        f"[v][sub][pad][room]amix=inputs=4:duration=first:dropout_transition=2,"
+        f"equalizer=f=115:t=q:w=1.2:g=3.2,equalizer=f=3200:t=q:w=1.4:g=2.0,compand=attacks=0.02:decays=0.25:points=-80/-80|-20/-18|-6/-8|0/-2[v];"
+        f"sine=frequency=55:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.28:d=0.45,volume=0.048,lowpass=f=160,"
+        f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=3[sub];"
+        f"sine=frequency=82.41:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.19:d=0.55,volume=0.022,lowpass=f=220,"
+        f"afade=t=in:st=0:d=3.0,afade=t=out:st={fade_st:.2f}:d=3[fifth];"
+        f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.020,lowpass=f=240,aecho=0.8:0.7:60:0.25,"
+        f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=3[room];"
+        f"[v][sub][fifth][room]amix=inputs=4:duration=first:dropout_transition=2,"
         f"loudnorm=I=-14:TP=-1.5:LRA=8[aout]"
     )
     subprocess.run(
@@ -293,7 +294,7 @@ def fetch_dark_cinema_clips(queries: List[str], pillar: str, out_dir: Path, widt
         raise RuntimeError("PEXELS_API_KEY required.")
 
     orient = "landscape" if width >= height else "portrait"
-    all_q = list(dict.fromkeys((queries or []) + PILLAR_QUERIES.get(pillar, PILLAR_QUERIES["dark_psychology"])))
+    all_q = list(dict.fromkeys((queries or []) + PILLAR_QUERIES.get(pillar, PILLAR_QUERIES["dark_psychology"]) + ["dark night city", "chess game", "luxury night"]))
     out_dir.mkdir(parents=True, exist_ok=True)
     clips: List[Path] = []
     seen = set()
@@ -347,25 +348,25 @@ def render_obsidian_video(
     total_dur: float,
     out_mp4: Path,
     srt_path: Path,
-    width: int = 1280,
-    height: int = 720,
+    width: int = 1920,
+    height: int = 1080,
 ) -> Tuple[Path, Path]:
-    """Renders HBO/Fincher dark-cinema graded video with crisp synced subtitles & clean HD thumbnail frame."""
+    """Renders 1080p Full HD HBO/Fincher dark-cinema graded video with vignette, crisp synced subtitles & clean HD thumbnail."""
     if not clips:
         raise RuntimeError("No Pexels HD clips downloaded.")
 
     work = out_mp4.parent / "_cinema"
     work.mkdir(parents=True, exist_ok=True)
     fps = 24
-    clip_dur = 7.5 if width >= height else 5.5  # Tighter cinema cuts for high retention!
+    clip_dur = 7.0 if width >= height else 4.8  # Tighter high-retention cinema pacing!
 
     norm_clips: List[Path] = []
     for idx, src in enumerate(clips):
         dst = work / f"seg_{idx:02d}.mp4"
         vf = (
             f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
-            f"fps={fps},eq=brightness=-0.09:contrast=1.14:saturation=0.72,"
-            f"fade=t=in:st=0:d=0.45,fade=t=out:st={clip_dur - 0.45:.2f}:d=0.45,format=yuv420p"
+            f"fps={fps},eq=brightness=-0.08:contrast=1.15:saturation=0.72,vignette=PI/4.5,"
+            f"fade=t=in:st=0:d=0.40,fade=t=out:st={clip_dur - 0.40:.2f}:d=0.40,format=yuv420p"
         )
         subprocess.run(
             [
@@ -389,11 +390,11 @@ def render_obsidian_video(
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(reel_mp4)], check=True)
 
     srt_esc = srt_path.resolve().as_posix().replace(":", r"\:")
-    fsize = 18 if width >= height else 16
-    margin_v = 48 if width >= height else 80
+    fsize = 20 if width >= height else 18
+    margin_v = 56 if width >= height else 110
     style = (
-        f"FontName=DejaVu Sans,FontSize={fsize},Bold=1,PrimaryColour=&H00E8F2FF,"
-        f"OutlineColour=&H0005070D,BorderStyle=1,Outline=2.0,Shadow=1,Alignment=2,MarginV={margin_v}"
+        f"FontName=DejaVu Sans,FontSize={fsize},Bold=1,PrimaryColour=&H00B0D8F5,"
+        f"OutlineColour=&H0005070D,BorderStyle=1,Outline=2.2,Shadow=1,Alignment=2,MarginV={margin_v}"
     )
     subprocess.run(
         [

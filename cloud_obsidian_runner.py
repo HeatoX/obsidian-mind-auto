@@ -53,7 +53,22 @@ def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, str]:
         return {"pillar": "dark_psychology", "title": forced, "hook": "Every room is a chessboard."}
     used = {u.lower().strip() for u in state.get("used_titles", [])}
     fresh = [t for t in PSYCHOLOGY_TOPICS if t["title"].lower().strip() not in used]
-    return random.choice(fresh or PSYCHOLOGY_TOPICS)
+    if fresh:
+        return random.choice(fresh)
+    # Infinite original topic generator via Gemini once catalog finishes (zero repetition forever!)
+    try:
+        from obsidian_engine import _call_gemini_json
+        avoid = list(used)[-20:]
+        gen = _call_gemini_json(
+            f"Generate 1 brand-new, high-CTR English Dark Psychology / Body Language / Mental Power YouTube topic NOT in {avoid}. "
+            f'Return JSON: {{"pillar": "dark_psychology", "title": "sharp title", "hook": "1 sentence premise"}}',
+            temperature=0.85,
+        )
+        if gen.get("title"):
+            return gen
+    except Exception:
+        pass
+    return random.choice(PSYCHOLOGY_TOPICS)
 
 
 def _upload_to_youtube(
@@ -163,13 +178,21 @@ def main() -> None:
         voice_mp3 = synthesize_obsidian_voice(narration, out_dir / "voice.mp3", is_short=False)
         audio_m4a, total_dur, v_dur = mix_dark_cinema_audio(voice_mp3, out_dir / "master.m4a")
         srt_file = build_synced_srt(narration, v_dur, out_dir / "subs.srt", words_per_line=7)
-        clips = fetch_dark_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "dark_psychology"), out_dir / "clips", 1280, 720, count=12)
-        video_mp4, thumb_bg = render_obsidian_video(clips, audio_m4a, total_dur, out_dir / "obsidian_essay.mp4", srt_file, 1280, 720)
+        clips = fetch_dark_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "dark_psychology"), out_dir / "clips", 1920, 1080, count=12)
+        video_mp4, thumb_bg = render_obsidian_video(clips, audio_m4a, total_dur, out_dir / "obsidian_essay.mp4", srt_file, 1920, 1080)
         thumb_jpg = generate_obsidian_thumbnail(thumb_bg, pkg.get("thumbnail_headline") or "SILENCE IS POWER", out_dir / "thumb.jpg")
+
+        ch_lines = []
+        ch_step = max(60, int(v_dur // max(1, len(pkg["chapters"]))))
+        for ci, ch in enumerate(pkg["chapters"]):
+            mm, ss = divmod(ci * ch_step, 60)
+            ch_lines.append(f"{mm:02d}:{ss:02d} {ch.get('chapter_title', f'Law {ci+1}')}")
+        chapters_txt = "\n".join(ch_lines)
 
         yt_title = pkg.get("youtube_title") or topic["title"]
         yt_desc = (
             f"♟️ {pkg.get('description_intro', topic['hook'])}\n\n"
+            f"⏱️ CHAPTERS:\n{chapters_txt}\n\n"
             f"Master your mind, read any room, and never be outplayed again.\n"
             f"🔔 Subscribe to @ObsidianMindHQ for weekly dark psychology & behavioral mastery essays.\n\n"
             f"#DarkPsychology #HumanBehavior #BodyLanguage #Stoicism #ObsidianMind{ai_ht}"
@@ -185,9 +208,9 @@ def main() -> None:
         narration = pkg["narration"]
         voice_mp3 = synthesize_obsidian_voice(narration, out_dir / "voice_s.mp3", is_short=True)
         audio_m4a, total_dur, v_dur = mix_dark_cinema_audio(voice_mp3, out_dir / "master_s.m4a")
-        srt_file = build_synced_srt(narration, v_dur, out_dir / "subs_s.srt", words_per_line=5)
-        clips = fetch_dark_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "dark_psychology"), out_dir / "clips_s", 720, 1280, count=6)
-        video_mp4, _ = render_obsidian_video(clips, audio_m4a, total_dur, out_dir / "obsidian_short.mp4", srt_file, 720, 1280)
+        srt_file = build_synced_srt(narration, v_dur, out_dir / "subs_s.srt", words_per_line=4)
+        clips = fetch_dark_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "dark_psychology"), out_dir / "clips_s", 1080, 1920, count=7)
+        video_mp4, _ = render_obsidian_video(clips, audio_m4a, total_dur, out_dir / "obsidian_short.mp4", srt_file, 1080, 1920)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #DarkPsychology #Shorts"
         if "#shorts" not in yt_title.lower():
