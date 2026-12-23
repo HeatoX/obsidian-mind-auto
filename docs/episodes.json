@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "guid": "obsidian-mind-20261223_0046-Welcome_to_Obsidian_Mind",
+    "title": "Welcome to Obsidian Mind — Official Trailer",
+    "description": "Official trailer for Obsidian Mind. Sharp audio essays on dark psychology, power dynamics, and human behavior.\n\nWatch the full video on YouTube: https://www.youtube.com/@ObsidianMindHQ",
+    "pub_date": "Wed, 23 Dec 2026 00:46:36 +0000",
+    "audio_url": "https://github.com/HeatoX/obsidian-mind-auto/releases/download/podcast-audio/ep_20261223_0046_Welcome_to_Obsidian_Mind_Official_Trailer.mp3",
+    "byte_size": 320350,
+    "duration_hms": "00:00:22",
+    "youtube_url": "https://www.youtube.com/@ObsidianMindHQ"
+  }
+]

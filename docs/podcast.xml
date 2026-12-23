@@ -6,7 +6,7 @@
     <description>Sharp audio essays on dark psychology, body language, stoicism, persuasion, and strategic human behavior. Master your mind and read every room.</description>
     <language>en-us</language>
     <copyright>© 2026 Obsidian Mind</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:34:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:46:36 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/obsidian-mind-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Obsidian Mind</itunes:author>
     <itunes:summary>Sharp audio essays on dark psychology, body language, stoicism, persuasion, and strategic human behavior. Master your mind and read every room.</itunes:summary>
@@ -25,5 +25,22 @@
     <itunes:category text="Education">
       <itunes:category text="Self-Improvement"/>
     </itunes:category>
+    <item>
+      <title>Welcome to Obsidian Mind — Official Trailer</title>
+      <description>Official trailer for Obsidian Mind. Sharp audio essays on dark psychology, power dynamics, and human behavior.
+
+Watch the full video on YouTube: https://www.youtube.com/@ObsidianMindHQ</description>
+      <itunes:summary>Official trailer for Obsidian Mind. Sharp audio essays on dark psychology, power dynamics, and human behavior.
+
+Watch the full video on YouTube: https://www.youtube.com/@ObsidianMindHQ</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 00:46:36 +0000</pubDate>
+      <guid isPermaLink="false">obsidian-mind-20261223_0046-Welcome_to_Obsidian_Mind</guid>
+      <enclosure url="https://github.com/HeatoX/obsidian-mind-auto/releases/download/podcast-audio/ep_20261223_0046_Welcome_to_Obsidian_Mind_Official_Trailer.mp3" length="320350" type="audio/mpeg"/>
+      <itunes:duration>00:00:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/obsidian-mind-auto/cover.jpg"/>
+      <link>https://www.youtube.com/@ObsidianMindHQ</link>
+    </item>
   </channel>
 </rss>
