@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Obsidian Mind — Dark Psychology, Power &amp; Human Behavior</title>
+    <link>https://www.youtube.com/@ObsidianMindHQ</link>
+    <description>Sharp audio essays on dark psychology, body language, stoicism, persuasion, and strategic human behavior. Master your mind and read every room.</description>
+    <language>en-us</language>
+    <copyright>© 2026 Obsidian Mind</copyright>
+    <lastBuildDate>Wed, 23 Dec 2026 00:34:30 +0000</lastBuildDate>
+    <atom:link href="https://heatox.github.io/obsidian-mind-auto/podcast.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>Obsidian Mind</itunes:author>
+    <itunes:summary>Sharp audio essays on dark psychology, body language, stoicism, persuasion, and strategic human behavior. Master your mind and read every room.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://heatox.github.io/obsidian-mind-auto/cover.jpg"/>
+    <image>
+      <url>https://heatox.github.io/obsidian-mind-auto/cover.jpg</url>
+      <title>Obsidian Mind — Dark Psychology, Power &amp; Human Behavior</title>
+      <link>https://www.youtube.com/@ObsidianMindHQ</link>
+    </image>
+    <itunes:owner>
+      <itunes:name>Obsidian Mind</itunes:name>
+      <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Education">
+      <itunes:category text="Self-Improvement"/>
+    </itunes:category>
+  </channel>
+</rss>

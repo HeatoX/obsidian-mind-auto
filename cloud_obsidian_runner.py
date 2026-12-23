@@ -152,12 +152,12 @@ def _upload_to_youtube(
     return url
 
 
-def _notify_telegram(title: str, url: str, mode: str, dur_min: float) -> None:
+def _notify_telegram(title: str, url: str, mode: str, dur_min: float, podcast_url: str = "") -> None:
     tok, cid = os.getenv("TELEGRAM_BOT_TOKEN", "").strip(), os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not tok or not cid:
         return
     tag = "♟️🧠 *OBSIDIAN MIND — Psychology Essay*" if mode == "long" else "♟️✨ *OBSIDIAN MIND — Psychology Short*"
-    msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min\n" + (f"🔗 {url}" if url else "")
+    msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min\n" + (f"🔗 YouTube: {url}\n" if url else "") + (f"🎙️ Podcast RSS (Spotify/Apple): {podcast_url}" if podcast_url else "")
     try:
         r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": cid, "text": msg, "parse_mode": "Markdown"}, timeout=25)
         if r.status_code != 200:
@@ -219,7 +219,33 @@ def main() -> None:
         yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Failed uploading Long Psychology Essay.")
-        _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0)
+        podcast_url = ""
+        try:
+            from podcast_publisher import publish_podcast_episode
+            podcast_url = publish_podcast_episode(
+                root_dir=ROOT,
+                source_media=audio_m4a,
+                title=yt_title,
+                description=yt_desc,
+                duration_sec=total_dur,
+                youtube_url=yt_url,
+                config={
+                    "slug": "obsidian-mind",
+                    "title": "Obsidian Mind — Dark Psychology, Power & Human Behavior",
+                    "author": "Obsidian Mind",
+                    "description": "Sharp audio essays on dark psychology, body language, stoicism, persuasion, and strategic human behavior. Master your mind and read every room.",
+                    "category": "Education",
+                    "subcategory": "Self-Improvement",
+                    "language": "en-us",
+                    "email": "pablogonzalez1515@gmail.com",
+                    "github_repo": "HeatoX/obsidian-mind-auto",
+                    "pages_base": "https://heatox.github.io/obsidian-mind-auto",
+                    "website": "https://www.youtube.com/@ObsidianMindHQ",
+                },
+            ) or ""
+        except Exception as _pe:
+            logger.warning("Podcast hook skipped: %s", _pe)
+        _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url)
     else:
         logger.info("♟️ Producing Psychology Short: %s", topic["title"])
         pkg = generate_short_psychology_script(topic)
