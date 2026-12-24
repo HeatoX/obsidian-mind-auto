@@ -210,6 +210,9 @@ def main() -> None:
         yt_title = pkg.get("youtube_title") or topic["title"]
         yt_desc = (
             f"♟️ {pkg.get('description_intro', topic['hook'])}\n\n"
+            f"📘 GET THE OBSIDIAN FIELD MANUAL (9 Covert Manipulation Counter-Scripts + Body Language Decoding + 30-Day Drills):\n"
+            f"👉 https://pablogon4.gumroad.com/l/obsidian-field-manual\n\n"
+            f"🎧 Listen on Spotify: https://open.spotify.com/show/4VbStMhS49kiXYzuhmYoa7\n\n"
             f"⏱️ CHAPTERS:\n{chapters_txt}\n\n"
             f"Master your mind, read any room, and never be outplayed again.\n"
             f"🔔 Subscribe to @ObsidianMindHQ for weekly dark psychology & behavioral mastery essays.\n\n"
@@ -261,6 +264,8 @@ def main() -> None:
             yt_title = f"{yt_title[:86]} #Shorts"
         yt_desc = (
             f"♟️ {pkg.get('description_intro', topic['hook'])}\n\n"
+            f"📘 Get The Obsidian Field Manual (9 Manipulation Counter-Scripts + 30-Day Drills):\n"
+            f"👉 https://pablogon4.gumroad.com/l/obsidian-field-manual\n\n"
             f"🧠 Watch full psychology deep dives on @ObsidianMindHQ.\n\n"
             f"#DarkPsychology #BodyLanguage #ObsidianMind #Shorts{ai_ht}"
         )
