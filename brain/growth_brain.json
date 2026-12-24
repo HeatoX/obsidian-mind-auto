@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-23T01:09:47",
+  "updated_at": "2026-12-24T01:11:15",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 8,
-  "delta_subs": 1,
-  "total_views": 1116,
-  "delta_views": 639,
-  "video_count": 4,
+  "subscribers": 13,
+  "delta_subs": 5,
+  "total_views": 1184,
+  "delta_views": 68,
+  "video_count": 5,
   "top_videos": [
     {
       "id": "6iI7aXrHJrY",
       "title": "Why Being Too Nice Destroys Respect #DarkPsychology #Shorts",
-      "views": 555,
-      "likes": 29,
-      "score": 903
+      "views": 586,
+      "likes": 30,
+      "score": 946
     },
     {
       "id": "EEBqOSSXVTc",
       "title": "Comfort Is Silently Destroying You #DarkPsychology #Shorts",
-      "views": 577,
+      "views": 579,
       "likes": 26,
-      "score": 889
+      "score": 891
     },
     {
-      "id": "WHB8-lywYag",
-      "title": "The Dark Psychology of Favors: How to Force Loyalty",
-      "views": 11,
-      "likes": 0,
-      "score": 11
+      "id": "dgye8IYZfnY",
+      "title": "Why Talking Too Much Destroys Your Power #DarkPsychology #Shorts",
+      "views": 209,
+      "likes": 13,
+      "score": 365
     }
   ],
   "analytics_v2": {
@@ -34,52 +34,52 @@
     "countries": [
       {
         "country": "US",
-        "views": 289,
-        "ret_pct": 62.0
+        "views": 974,
+        "ret_pct": 57.2
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 292,
-        "ret_pct": 64.5
+        "views": 1052,
+        "ret_pct": 60.1
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 8,
-        "ret_pct": 50.0
+        "views": 25,
+        "ret_pct": 44.7
       },
       {
         "source": "SUBSCRIBER",
-        "views": 2,
-        "ret_pct": 12.0
+        "views": 13,
+        "ret_pct": 13.7
       },
       {
         "source": "YT_SEARCH",
-        "views": 2,
-        "ret_pct": 15.5
+        "views": 9,
+        "ret_pct": 25.1
       },
       {
-        "source": "SOUND_PAGE",
-        "views": 1,
-        "ret_pct": 17.7
+        "source": "RELATED_VIDEO",
+        "views": 8,
+        "ret_pct": 20.6
       }
     ],
-    "avg_retention_pct": 62.5,
-    "watch_hours_28d": 1.4,
-    "subs_gained_28d": 1,
-    "views_28d": 305
+    "avg_retention_pct": 54.0,
+    "watch_hours_28d": 6.1,
+    "subs_gained_28d": 8,
+    "views_28d": 1111
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Por qué [Rasgo débil] destruye tu respeto de inmediato",
-      "La psicología oscura de [Interacción social]: Cómo ganar poder",
-      "Cómo [Acción común] te destruye silenciosamente sin que lo notes"
+      "Why [Common Polite Habit] Destroys Your [Power/Respect]",
+      "[Comfort/Silence/Patience] Is Silently Destroying You",
+      "Never [Common Social Reaction]: Dark Psychology Behind [High Status]"
     ],
     "thumbnail_guidelines": [
-      "Usa rostros con expresiones estoicas o de tensión en alto contraste",
-      "Implementa paletas de colores oscuros con acentos rojos o blancos",
-      "Agrega texto grande de máximo 3 palabras con tipografía limpia y sans-serif"
+      "Fondo ultra oscuro con acento de color contrastante (rojo carmesí o amarillo frío) en un solo punto focal.",
+      "Texto superpuesto de máximo 3 palabras en mayúsculas agresivas (ej. 'FATAL MISTAKE', 'DON'T SPEAK').",
+      "Primer plano de miradas dominantes o lenguaje corporal tenso que evoque peligro social o misterio."
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
@@ -89,16 +89,16 @@
       "#ObsidianMind"
     ],
     "topics_to_double_down": [
-      "Dinámicas de respeto y amabilidad tóxica",
-      "Trampas de comodidad y autosabotaje mental",
-      "Manipulación sutil y cómo forzar lealtad social"
+      "Pérdida de respeto por exceso de amabilidad o necesidad de validación social.",
+      "La trampa del confort moderno y la auto-sabotaje psicológico invisible.",
+      "Poder social a través del silencio estratégico y control del lenguaje corporal."
     ],
     "angles_to_avoid": [
-      "Consejos de autoayuda excesivamente positivos o motivacionales",
-      "Explicaciones teóricas sin aplicación práctica en interacciones humanas"
+      "Consejos de autoayuda motivacional genérica ('sé feliz') sin tensión ni riesgo de perder estatus.",
+      "Explicaciones puramente teóricas o académicas que no toquen dinámicas de poder en la vida real."
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario enfocado en psicología oscura y duplica la apuesta en retención inicial."
+    "daily_action_summary": "Sube 2 Shorts al día con hooks de 'pérdida de poder' enfocados al público de EE.UU. para elevar la retención sobre 65%."
   }
 }
