@@ -126,28 +126,36 @@ Return ONLY valid JSON:
 
 
 def generate_short_psychology_script(topic: Dict[str, str]) -> Dict[str, Any]:
-    """Generates an addictive 50-58s vertical English psychology Short (~125-145 words)."""
+    """Generates an addictive 46-54s vertical English psychology Short (~118-135 words) with 0-second shock hook."""
     gb = _load_growth_directives()
-    prompt = f"""You are the writer for 'Obsidian Mind' (English Dark Psychology, Body Language & Power Dynamics).
-Write a viral, razor-sharp 55-second vertical YouTube Short (9:16) on:
+    prompt = f"""You are the lead viral Short writer for 'Obsidian Mind' (English Dark Psychology, Body Language & Power Dynamics).
+Write a razor-sharp, high-retention 48-second vertical YouTube Short (9:16) on:
 TOPIC: "{topic['title']}"
+PREMISE: "{topic['hook']}"
 {gb}
-RULES:
-1. SECOND-ZERO HOOK: First 7 words must hit like a psychological revelation.
-2. LENGTH: Exact spoken narration of 125 to 145 words in English (50-58 seconds spoken).
-3. TONE: Calm, authoritative, surgical, hypnotic — like Robert Greene speaking in a dark room.
-4. ENDING: Punchy closing line that makes viewers save/comment (NO "smash subscribe").
-5. VISUAL QUERIES: 5 short 2-3 word vertical dark-cinema stock queries.
+VIRAL 500K+ VIEW ARCHITECTURE (STRICT):
+1. 0.0-TO-1.5 SECOND SHOCK HOOK: The VERY FIRST sentence (7 to 11 words MAX) MUST be an instant psychological alert or pattern interrupt — e.g.:
+   - "Never ignore this one-second micro-expression during a conversation."
+   - "If someone uses this three-word phrase, walk away immediately."
+   - "Watch their feet for two seconds—it exposes everything."
+   NO slow intros, NO "Did you know", NO "Today we'll talk about".
+2. MID-VIDEO RETENTION TWIST (~second 20): Include one sharp re-hook line like "Here is the part almost nobody notices..."
+3. LENGTH: Exact spoken narration of 118 to 135 words in English (46-54 seconds spoken — tight, zero filler, every sentence hits hard).
+4. TONE: Calm, authoritative, surgical, hypnotic — like Robert Greene speaking in a dark room.
+5. LOOPABLE ENDING: End on a haunting, quotable final line that makes viewers replay or save (NO "smash subscribe").
+6. HOOK BANNER: 3 to 5 UPPERCASE power words for the 2.5-second on-screen title card (e.g. "NEVER IGNORE THIS SIGN", "THEY ARE TESTING YOU").
+7. VISUAL QUERIES: 7 short 2-3 word vertical dark-cinema stock queries (suits, eyes, chess, midnight city, silhouettes, luxury watch, dark hallway).
 
 Return ONLY valid JSON:
 {{
-  "youtube_title": "Sharp viral English Short title (max 60 chars) #DarkPsychology #Shorts",
+  "youtube_title": "Sharp viral English Short title (max 58 chars) #DarkPsychology #Shorts",
+  "hook_banner": "3 TO 5 UPPERCASE POWER WORDS",
   "description_intro": "1-2 sharp sentences.",
   "tags": ["10 English psychology SEO tags"],
-  "narration": "125-145 words of sharp continuous narration...",
-  "video_queries": ["query 1", "query 2", "query 3", "query 4", "query 5"]
+  "narration": "118-135 words of sharp continuous narration...",
+  "video_queries": ["query 1", "query 2", "query 3", "query 4", "query 5", "query 6", "query 7"]
 }}"""
-    data = _call_gemini_json(prompt, temperature=0.72)
+    data = _call_gemini_json(prompt, temperature=0.75)
     if not data.get("narration"):
         raise RuntimeError("Gemini returned empty Short narration.")
     return data
@@ -225,25 +233,43 @@ def _probe_duration(p: Path) -> float:
     )
 
 
-def mix_dark_cinema_audio(voice_mp3: Path, out_m4a: Path) -> Tuple[Path, float, float]:
-    """Mixes authoritative baritone voice with pulsing Hans-Zimmer dark minor-fifth underscore & -14 LUFS mastering."""
+def mix_dark_cinema_audio(voice_mp3: Path, out_m4a: Path, is_short: bool = False) -> Tuple[Path, float, float]:
+    """Mixes authoritative baritone voice with pulsing Hans-Zimmer dark minor-fifth underscore & -14 LUFS mastering.
+    For Shorts: zero-delay instant vocal attack (80ms) + deep cinematic bass impact on frame 1."""
     v_dur = _probe_duration(voice_mp3)
-    total_dur = v_dur + 2.5
-    fade_st = max(1.0, total_dur - 3.0)
+    total_dur = v_dur + (1.2 if is_short else 2.5)
+    fade_st = max(1.0, total_dur - (1.4 if is_short else 3.0))
+    delay_ms = 80 if is_short else 400
+    fade_in_bg = 0.6 if is_short else 2.5
 
-    # Pulsing dark A1 (55Hz) + E2 (82.4Hz) cinematic minor fifth with slow breathing tremolo + warm room air
-    fc = (
-        f"[0:a]aresample=44100,adelay=400|400,"
-        f"equalizer=f=115:t=q:w=1.2:g=3.2,equalizer=f=3200:t=q:w=1.4:g=2.0,compand=attacks=0.02:decays=0.25:points=-80/-80|-20/-18|-6/-8|0/-2[v];"
-        f"sine=frequency=55:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.28:d=0.45,volume=0.048,lowpass=f=160,"
-        f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=3[sub];"
-        f"sine=frequency=82.41:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.19:d=0.55,volume=0.022,lowpass=f=220,"
-        f"afade=t=in:st=0:d=3.0,afade=t=out:st={fade_st:.2f}:d=3[fifth];"
-        f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.020,lowpass=f=240,aecho=0.8:0.7:60:0.25,"
-        f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=3[room];"
-        f"[v][sub][fifth][room]amix=inputs=4:duration=first:dropout_transition=2,"
-        f"loudnorm=I=-14:TP=-1.5:LRA=8[aout]"
-    )
+    if is_short:
+        # Instant 0.05s cinematic sub-bass tension hit + pulsing dark A1/E2 bed
+        fc = (
+            f"[0:a]aresample=44100,adelay={delay_ms}|{delay_ms},"
+            f"equalizer=f=115:t=q:w=1.2:g=3.5,equalizer=f=3200:t=q:w=1.4:g=2.4,compand=attacks=0.015:decays=0.22:points=-80/-80|-20/-17|-6/-7|0/-2[v];"
+            f"sine=frequency=48:sample_rate=44100:duration=1.1,volume=0.24,lowpass=f=120,afade=t=in:st=0:d=0.03,afade=t=out:st=0.12:d=0.95[hit];"
+            f"sine=frequency=55:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.35:d=0.45,volume=0.052,lowpass=f=160,"
+            f"afade=t=in:st=0:d={fade_in_bg},afade=t=out:st={fade_st:.2f}:d=1.4[sub];"
+            f"sine=frequency=82.41:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.22:d=0.55,volume=0.025,lowpass=f=220,"
+            f"afade=t=in:st=0:d={fade_in_bg},afade=t=out:st={fade_st:.2f}:d=1.4[fifth];"
+            f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.020,lowpass=f=240,aecho=0.8:0.7:60:0.25,"
+            f"afade=t=in:st=0:d={fade_in_bg},afade=t=out:st={fade_st:.2f}:d=1.4[room];"
+            f"[v][hit][sub][fifth][room]amix=inputs=5:duration=first:dropout_transition=2,"
+            f"loudnorm=I=-14:TP=-1.2:LRA=7[aout]"
+        )
+    else:
+        fc = (
+            f"[0:a]aresample=44100,adelay={delay_ms}|{delay_ms},"
+            f"equalizer=f=115:t=q:w=1.2:g=3.2,equalizer=f=3200:t=q:w=1.4:g=2.0,compand=attacks=0.02:decays=0.25:points=-80/-80|-20/-18|-6/-8|0/-2[v];"
+            f"sine=frequency=55:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.28:d=0.45,volume=0.048,lowpass=f=160,"
+            f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=3[sub];"
+            f"sine=frequency=82.41:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.19:d=0.55,volume=0.022,lowpass=f=220,"
+            f"afade=t=in:st=0:d=3.0,afade=t=out:st={fade_st:.2f}:d=3[fifth];"
+            f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.020,lowpass=f=240,aecho=0.8:0.7:60:0.25,"
+            f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=3[room];"
+            f"[v][sub][fifth][room]amix=inputs=4:duration=first:dropout_transition=2,"
+            f"loudnorm=I=-14:TP=-1.5:LRA=8[aout]"
+        )
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
@@ -256,6 +282,98 @@ def mix_dark_cinema_audio(voice_mp3: Path, out_m4a: Path) -> Tuple[Path, float, 
         check=True,
     )
     return out_m4a, total_dur, v_dur
+
+
+def build_viral_short_ass(text: str, voice_dur: float, out_ass: Path, hook_banner: str = "") -> Path:
+    """Builds pro Noir-Luxury 1080x1920 ASS subtitles for Shorts:
+    - Large centered 2-3 word UPPERCASE captions (crisp pure white + active word popping in molten gold #F2C94C)
+    - High-impact 0.0-2.6s gold/obsidian Hook Banner at top third to freeze scroll immediately."""
+    words = _clean_tts(text).split()
+    if not words:
+        return out_ass
+
+    # Group into punchy 2-3 word visual beats
+    groups: List[List[str]] = []
+    i = 0
+    while i < len(words):
+        chunk = words[i : i + 3]
+        if len(chunk) == 3 and sum(len(w) for w in chunk) > 19:
+            chunk = words[i : i + 2]
+        groups.append(chunk)
+        i += len(chunk)
+
+    def _w_weight(w: str) -> float:
+        return max(2.5, len(w) + (5.5 if w.endswith((".", "!", "?")) else 0.0) + (2.5 if w.endswith((",", ";", "—")) else 0.0))
+
+    word_weights = [_w_weight(w) for g in groups for w in g]
+    total_w = float(sum(word_weights)) or 1.0
+    usable = max(3.0, voice_dur - 0.15)
+
+    def _ass_ts(sec: float) -> str:
+        sec = max(0.0, sec)
+        cs = int(round((sec - int(sec)) * 100))
+        if cs >= 100:
+            sec += 1
+            cs = 0
+        s = int(sec)
+        h, s = divmod(s, 3600)
+        m, s = divmod(s, 60)
+        return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+    def _esc(s: str) -> str:
+        return s.replace("\\", "").replace("{", "(").replace("}", ")")
+
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        "PlayResX: 1080\n"
+        "PlayResY: 1920\n"
+        "ScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        # Centered large bold gold/white word-pop captions (Primary=Molten Gold &H004CC9F2, Secondary=Pure White &H00FFFFFF)
+        "Style: ViralCap,DejaVu Sans,70,&H00FFFFFF,&H00FFFFFF,&H0006080F,&H96000000,-1,0,0,0,100,100,1.5,0,1,5.5,3,5,70,70,0,1\n"
+        # Top-third 0-2.6s Shock Hook Banner in Molten Gold
+        "Style: HookBanner,DejaVu Sans,58,&H004CC9F2,&H004CC9F2,&H0005070D,&HC005070D,-1,0,0,0,100,100,2.5,0,3,12,0,8,60,60,340,1\n"
+        "Style: BrandTag,DejaVu Sans,30,&H00D8E4F0,&H00D8E4F0,&H0005070D,&H80000000,-1,0,0,0,100,100,4.0,0,1,2.5,1,8,60,60,280,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+
+    events: List[str] = []
+    # Persistent subtle luxury watermark brand tag
+    events.append(f"Dialogue: 1,0:00:00.00,{_ass_ts(voice_dur + 1.0)},BrandTag,,0,0,0,,OBSIDIAN MIND")
+
+    # 0.0 - 2.6s Shock Hook Banner card
+    clean_banner = _esc((hook_banner or "").upper().strip()[:32])
+    if clean_banner:
+        events.append(
+            f"Dialogue: 2,0:00:00.00,0:00:02.60,HookBanner,,0,0,0,,"
+            f"{{\\fad(120,280)\\t(0,180,\\fscx105\\fscy105)\\t(180,350,\\fscx100\\fscy100)}}{clean_banner}"
+        )
+
+    # Word-by-word active molten-gold highlight inside each 2-3 word centered caption group
+    cur = 0.08
+    for g in groups:
+        g_durs = [usable * (_w_weight(w) / total_w) for w in g]
+        for active_idx, w_dur in enumerate(g_durs):
+            st = cur
+            en = cur + max(0.14, w_dur)
+            rendered = []
+            for j, w in enumerate(g):
+                uw = _esc(w.upper())
+                if j == active_idx:
+                    # Molten Gold (#F2C94C -> ASS BGR &H004CC9F2) + subtle 108% pop on active word
+                    rendered.append(f"{{\\c&H004CC9F2&\\fscx108\\fscy108}}{uw}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
+                else:
+                    rendered.append(uw)
+            line_txt = " ".join(rendered)
+            events.append(f"Dialogue: 3,{_ass_ts(st)},{_ass_ts(en)},ViralCap,,0,0,0,,{line_txt}")
+            cur = en
+
+    out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+    return out_ass
 
 
 def build_synced_srt(text: str, voice_dur: float, out_srt: Path, words_per_line: int = 6) -> Path:
@@ -358,16 +476,18 @@ def render_obsidian_video(
 
     work = out_mp4.parent / "_cinema"
     work.mkdir(parents=True, exist_ok=True)
-    fps = 24
-    clip_dur = 7.0 if width >= height else 4.8  # Tighter high-retention cinema pacing!
+    is_short = height > width
+    fps = 30 if is_short else 24
+    clip_dur = 3.2 if is_short else 7.0  # Snappy 3.2s dopamine cuts on Shorts!
 
     norm_clips: List[Path] = []
     for idx, src in enumerate(clips):
         dst = work / f"seg_{idx:02d}.mp4"
+        fd = 0.22 if is_short else 0.40
         vf = (
             f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
-            f"fps={fps},eq=brightness=-0.08:contrast=1.15:saturation=0.72,vignette=PI/4.5,"
-            f"fade=t=in:st=0:d=0.40,fade=t=out:st={clip_dur - 0.40:.2f}:d=0.40,format=yuv420p"
+            f"fps={fps},eq=brightness=-0.08:contrast=1.18:saturation=0.72,vignette=PI/4.2,"
+            f"fade=t=in:st=0:d={fd:.2f},fade=t=out:st={clip_dur - fd:.2f}:d={fd:.2f},format=yuv420p"
         )
         subprocess.run(
             [
@@ -375,7 +495,7 @@ def render_obsidian_video(
                 "-stream_loop", "-1", "-i", str(src),
                 "-t", f"{clip_dur:.2f}",
                 "-vf", vf,
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an",
                 str(dst),
             ],
             check=True,
@@ -383,28 +503,32 @@ def render_obsidian_video(
         norm_clips.append(dst)
 
     thumb_bg = work / "thumb_bg.jpg"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.0", "-i", str(norm_clips[0]), "-vframes", "1", "-q:v", "2", str(thumb_bg)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(norm_clips[0]), "-vframes", "1", "-q:v", "2", str(thumb_bg)], check=True)
 
     concat_txt = work / "reel.txt"
     concat_txt.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in norm_clips), encoding="utf-8")
     reel_mp4 = work / "reel_base.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(reel_mp4)], check=True)
 
-    srt_esc = srt_path.resolve().as_posix().replace(":", r"\:")
-    fsize = 20 if width >= height else 18
-    margin_v = 56 if width >= height else 110
-    style = (
-        f"FontName=DejaVu Sans,FontSize={fsize},Bold=1,PrimaryColour=&H00B0D8F5,"
-        f"OutlineColour=&H0005070D,BorderStyle=1,Outline=2.2,Shadow=1,Alignment=2,MarginV={margin_v}"
-    )
+    sub_esc = srt_path.resolve().as_posix().replace(":", r"\:")
+    if srt_path.suffix.lower() == ".ass":
+        vf_sub = f"ass='{sub_esc}'"
+    else:
+        fsize = 20 if width >= height else 18
+        margin_v = 56 if width >= height else 110
+        style = (
+            f"FontName=DejaVu Sans,FontSize={fsize},Bold=1,PrimaryColour=&H00B0D8F5,"
+            f"OutlineColour=&H0005070D,BorderStyle=1,Outline=2.2,Shadow=1,Alignment=2,MarginV={margin_v}"
+        )
+        vf_sub = f"subtitles='{sub_esc}':force_style='{style}'"
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
             "-stream_loop", "-1", "-i", str(reel_mp4),
             "-i", str(audio_m4a),
             "-map", "0:v:0", "-map", "1:a:0",
-            "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
-            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+            "-vf", vf_sub,
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-c:a", "copy", "-shortest", "-t", f"{total_dur:.2f}", "-movflags", "+faststart",
             str(out_mp4),
         ],

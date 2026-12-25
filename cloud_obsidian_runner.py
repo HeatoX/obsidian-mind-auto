@@ -16,6 +16,7 @@ import requests
 
 from obsidian_engine import (
     build_synced_srt,
+    build_viral_short_ass,
     fetch_dark_cinema_clips,
     generate_long_psychology_script,
     generate_obsidian_thumbnail,
@@ -250,14 +251,15 @@ def main() -> None:
             logger.warning("Podcast hook skipped: %s", _pe)
         _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url)
     else:
-        logger.info("♟️ Producing Psychology Short: %s", topic["title"])
+        logger.info("♟️ Producing Viral Shock-Hook Psychology Short: %s", topic["title"])
         pkg = generate_short_psychology_script(topic)
         narration = pkg["narration"]
+        hook_banner = pkg.get("hook_banner") or "NEVER IGNORE THIS"
         voice_mp3 = synthesize_obsidian_voice(narration, out_dir / "voice_s.mp3", is_short=True)
-        audio_m4a, total_dur, v_dur = mix_dark_cinema_audio(voice_mp3, out_dir / "master_s.m4a")
-        srt_file = build_synced_srt(narration, v_dur, out_dir / "subs_s.srt", words_per_line=4)
-        clips = fetch_dark_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "dark_psychology"), out_dir / "clips_s", 1080, 1920, count=7)
-        video_mp4, _ = render_obsidian_video(clips, audio_m4a, total_dur, out_dir / "obsidian_short.mp4", srt_file, 1080, 1920)
+        audio_m4a, total_dur, v_dur = mix_dark_cinema_audio(voice_mp3, out_dir / "master_s.m4a", is_short=True)
+        ass_file = build_viral_short_ass(narration, v_dur, out_dir / "subs_s.ass", hook_banner=hook_banner)
+        clips = fetch_dark_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "dark_psychology"), out_dir / "clips_s", 1080, 1920, count=10)
+        video_mp4, _ = render_obsidian_video(clips, audio_m4a, total_dur, out_dir / "obsidian_short.mp4", ass_file, 1080, 1920)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #DarkPsychology #Shorts"
         if "#shorts" not in yt_title.lower():
