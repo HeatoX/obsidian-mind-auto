@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-24T01:11:15",
+  "updated_at": "2026-12-25T01:07:03",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 13,
-  "delta_subs": 5,
-  "total_views": 1184,
-  "delta_views": 68,
-  "video_count": 5,
+  "subscribers": 16,
+  "delta_subs": 3,
+  "total_views": 1790,
+  "delta_views": 606,
+  "video_count": 7,
   "top_videos": [
     {
       "id": "6iI7aXrHJrY",
       "title": "Why Being Too Nice Destroys Respect #DarkPsychology #Shorts",
-      "views": 586,
+      "views": 587,
       "likes": 30,
-      "score": 946
+      "score": 947
     },
     {
       "id": "EEBqOSSXVTc",
       "title": "Comfort Is Silently Destroying You #DarkPsychology #Shorts",
-      "views": 579,
+      "views": 577,
       "likes": 26,
-      "score": 891
+      "score": 889
     },
     {
       "id": "dgye8IYZfnY",
       "title": "Why Talking Too Much Destroys Your Power #DarkPsychology #Shorts",
-      "views": 209,
-      "likes": 13,
-      "score": 365
+      "views": 626,
+      "likes": 17,
+      "score": 830
     }
   ],
   "analytics_v2": {
@@ -34,52 +34,52 @@
     "countries": [
       {
         "country": "US",
-        "views": 974,
-        "ret_pct": 57.2
+        "views": 1018,
+        "ret_pct": 57.0
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1052,
-        "ret_pct": 60.1
+        "views": 1097,
+        "ret_pct": 60.7
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 25,
-        "ret_pct": 44.7
+        "views": 26,
+        "ret_pct": 42.1
       },
       {
         "source": "SUBSCRIBER",
-        "views": 13,
-        "ret_pct": 13.7
+        "views": 24,
+        "ret_pct": 12.6
       },
       {
         "source": "YT_SEARCH",
-        "views": 9,
-        "ret_pct": 25.1
+        "views": 20,
+        "ret_pct": 36.0
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 8,
-        "ret_pct": 20.6
+        "views": 10,
+        "ret_pct": 26.3
       }
     ],
-    "avg_retention_pct": 54.0,
-    "watch_hours_28d": 6.1,
+    "avg_retention_pct": 54.3,
+    "watch_hours_28d": 6.6,
     "subs_gained_28d": 8,
-    "views_28d": 1111
+    "views_28d": 1182
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Why [Common Polite Habit] Destroys Your [Power/Respect]",
-      "[Comfort/Silence/Patience] Is Silently Destroying You",
-      "Never [Common Social Reaction]: Dark Psychology Behind [High Status]"
+      "Why [Hábito aparentemente inofensivo] Destroys Your [Poder/Respeto/Valor]",
+      "[Estado o comportamiento común] Is Silently Destroying You",
+      "How To [Objetivo de dominancia social] Without Saying A Word"
     ],
     "thumbnail_guidelines": [
-      "Fondo ultra oscuro con acento de color contrastante (rojo carmesí o amarillo frío) en un solo punto focal.",
-      "Texto superpuesto de máximo 3 palabras en mayúsculas agresivas (ej. 'FATAL MISTAKE', 'DON'T SPEAK').",
-      "Primer plano de miradas dominantes o lenguaje corporal tenso que evoque peligro social o misterio."
+      "Fondo oscuro obsidiana de alto contraste con acentos en blanco o rojo profundo y máximo 3 palabras clave.",
+      "Primeros planos de microexpresiones de tensión, miradas intensas o siluetas en penumbra que evoquen misterio.",
+      "Iconografía visual directa de estatus o fractura (espejos rotos, sombras dominantes, lenguaje corporal cerrado)."
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
@@ -89,16 +89,16 @@
       "#ObsidianMind"
     ],
     "topics_to_double_down": [
-      "Pérdida de respeto por exceso de amabilidad o necesidad de validación social.",
-      "La trampa del confort moderno y la auto-sabotaje psicológico invisible.",
-      "Poder social a través del silencio estratégico y control del lenguaje corporal."
+      "Pérdida de estatus y respeto por exceso de amabilidad o validación ('Being Too Nice').",
+      "El poder del silencio estratégico y las consecuencias de hablar de más.",
+      "Comportamientos invisibles que destruyen la disciplina y la percepción de poder."
     ],
     "angles_to_avoid": [
-      "Consejos de autoayuda motivacional genérica ('sé feliz') sin tensión ni riesgo de perder estatus.",
-      "Explicaciones puramente teóricas o académicas que no toquen dinámicas de poder en la vida real."
+      "Autoayuda positiva genérica y motivacional sin el gancho de riesgo o dinamismo de poder.",
+      "Teoría psicológica académica densa sin aplicación práctica inmediata al estatus social."
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes",
-    "daily_action_summary": "Sube 2 Shorts al día con hooks de 'pérdida de poder' enfocados al público de EE.UU. para elevar la retención sobre 65%."
+    "daily_action_summary": "Publica 1 Short diario con la fórmula 'Why [Hábito] Destroys Your Respect', optimizando el hook en los primeros 2 segundos."
   }
 }
