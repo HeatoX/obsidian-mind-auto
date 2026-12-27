@@ -1,18 +1,25 @@
 {
-  "updated_at": "2026-12-26T01:08:24",
+  "updated_at": "2026-12-27T01:13:37",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 23,
-  "delta_subs": 7,
-  "total_views": 2155,
-  "delta_views": 365,
-  "video_count": 9,
+  "subscribers": 34,
+  "delta_subs": 11,
+  "total_views": 3823,
+  "delta_views": 1668,
+  "video_count": 11,
   "top_videos": [
     {
       "id": "DCTj6pytDZM",
       "title": "How To Spot Secret Disrespect #DarkPsychology #Shorts",
-      "views": 1266,
-      "likes": 35,
-      "score": 1686
+      "views": 1331,
+      "likes": 36,
+      "score": 1763
+    },
+    {
+      "id": "pm6lWUgT3g0",
+      "title": "Never Over-Explain: The Dark Psychology of Intimidation #DarkPsychology #Shorts",
+      "views": 1170,
+      "likes": 44,
+      "score": 1698
     },
     {
       "id": "6iI7aXrHJrY",
@@ -20,13 +27,6 @@
       "views": 591,
       "likes": 30,
       "score": 951
-    },
-    {
-      "id": "dgye8IYZfnY",
-      "title": "Why Talking Too Much Destroys Your Power #DarkPsychology #Shorts",
-      "views": 682,
-      "likes": 18,
-      "score": 898
     }
   ],
   "analytics_v2": {
@@ -34,71 +34,71 @@
     "countries": [
       {
         "country": "US",
-        "views": 1485,
-        "ret_pct": 56.4
+        "views": 1744,
+        "ret_pct": 57.3
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1661,
-        "ret_pct": 58.6
+        "views": 2013,
+        "ret_pct": 59.6
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 40,
-        "ret_pct": 39.7
+        "views": 55,
+        "ret_pct": 46.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 32,
-        "ret_pct": 64.5
+        "views": 39,
+        "ret_pct": 56.8
       },
       {
         "source": "SUBSCRIBER",
-        "views": 21,
+        "views": 25,
         "ret_pct": 12.6
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 10,
-        "ret_pct": 26.3
+        "views": 11,
+        "ret_pct": 24.1
       }
     ],
-    "avg_retention_pct": 54.5,
-    "watch_hours_28d": 9.4,
-    "subs_gained_28d": 13,
-    "views_28d": 1772
+    "avg_retention_pct": 55.5,
+    "watch_hours_28d": 11.7,
+    "subs_gained_28d": 16,
+    "views_28d": 2153
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Cómo detectar [Señal Oculta] de falta de respeto #DarkPsychology #Shorts",
-      "Por qué ser [Rasgo Negativo] destruye tu poder mental #DarkPsychology #Shorts",
-      "El peligro oculto de [Acción Cotidiana] según la psicología oscura #Shorts"
+      "How To Spot [Comportamiento Oculto]: The Dark Psychology of [Resultado]",
+      "Never [Acción Sumisa Común]: The Dark Psychology of [Poder/Intimidación]",
+      "Why [Hábito Social Común] Destroys Your [Estatus/Respeto]"
     ],
     "thumbnail_guidelines": [
-      "Usar rostros con microexpresiones de desprecio o frialdad en primer plano con alto contraste.",
-      "Palabras clave en texto grande (máx 3 palabras): 'DISFRACES', 'PODER', 'RESPETO'.",
-      "Mantener la paleta de colores oscura y minimalista (negro, gris, acento rojo o cian)."
+      "Fondo obsidiana/oscuro con un único punto de contraste saturado (ojos intensos o mirada indirecta).",
+      "Máximo 3 palabras de impacto en tipografía bold (blanco o amarillo cianógeno), e.g., 'THEY DISRESPECT YOU'.",
+      "Primeros planos de microexpresiones de tensión facial o siluetas de dominancia para generar curiosidad morbosa."
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
       "#HumanBehavior",
       "#BodyLanguage",
-      "#Stoicism",
-      "#ObsidianMind"
+      "#SocialDynamics",
+      "#MentalMastery"
     ],
     "topics_to_double_down": [
-      "Señales ocultas de falta de respeto y microdesprecios en entornos sociales",
-      "Consecuencias de ser demasiado amable y cómo recuperar el respeto y la autoridad",
-      "El poder del silencio estratégico y las consecuencias de hablar demasiado"
+      "Detección de desprecio encubierto, microagresiones y manipulación pasivo-agresiva.",
+      "El poder del silencio, la contención verbal y no justificarse ante los demás.",
+      "Eliminación del exceso de amabilidad ('people pleasing') y recuperación de respeto."
     ],
     "angles_to_avoid": [
-      "Consejos de autoayuda genéricos y positivos sin trasfondo de psicología oscura",
-      "Tutorías de seducción o manipulación barata que violen las políticas de la plataforma"
+      "Autoayuda genérica y positivismo sin la perspectiva de poder, jerarquía y fricción social.",
+      "Conceptos teóricos densos sin un gatillo visual o ejemplo conversacional aplicable de inmediato."
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario sobre dinámicas de poder y analiza la retención a los 60 min."
+    "daily_action_summary": "Sube 1 Short diario sobre micro-desprecio puliendo el hook visual en los primeros 2s para empujar la retención sobre el 65%."
   }
 }
