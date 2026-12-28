@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-27T01:13:37",
+  "updated_at": "2026-12-28T01:06:38",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 34,
-  "delta_subs": 11,
-  "total_views": 3823,
-  "delta_views": 1668,
-  "video_count": 11,
+  "subscribers": 46,
+  "delta_subs": 12,
+  "total_views": 5041,
+  "delta_views": 1218,
+  "video_count": 12,
   "top_videos": [
     {
       "id": "DCTj6pytDZM",
       "title": "How To Spot Secret Disrespect #DarkPsychology #Shorts",
-      "views": 1331,
-      "likes": 36,
-      "score": 1763
+      "views": 1364,
+      "likes": 37,
+      "score": 1808
     },
     {
       "id": "pm6lWUgT3g0",
       "title": "Never Over-Explain: The Dark Psychology of Intimidation #DarkPsychology #Shorts",
-      "views": 1170,
-      "likes": 44,
-      "score": 1698
+      "views": 1205,
+      "likes": 46,
+      "score": 1757
     },
     {
-      "id": "6iI7aXrHJrY",
-      "title": "Why Being Too Nice Destroys Respect #DarkPsychology #Shorts",
-      "views": 591,
-      "likes": 30,
-      "score": 951
+      "id": "uAuTOcO-gbY",
+      "title": "Why caring too much destroys power #DarkPsychology #Shorts",
+      "views": 1033,
+      "likes": 32,
+      "score": 1417
     }
   ],
   "analytics_v2": {
@@ -34,30 +34,50 @@
     "countries": [
       {
         "country": "US",
-        "views": 1744,
-        "ret_pct": 57.3
+        "views": 3234,
+        "ret_pct": 64.8
+      },
+      {
+        "country": "IN",
+        "views": 78,
+        "ret_pct": 51.1
+      },
+      {
+        "country": "DE",
+        "views": 49,
+        "ret_pct": 82.8
+      },
+      {
+        "country": "CA",
+        "views": 43,
+        "ret_pct": 43.2
+      },
+      {
+        "country": "GB",
+        "views": 36,
+        "ret_pct": 52.7
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 2013,
-        "ret_pct": 59.6
+        "views": 3956,
+        "ret_pct": 65.2
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 55,
-        "ret_pct": 46.0
+        "views": 120,
+        "ret_pct": 41.8
       },
       {
         "source": "YT_SEARCH",
-        "views": 39,
-        "ret_pct": 56.8
+        "views": 73,
+        "ret_pct": 84.4
       },
       {
         "source": "SUBSCRIBER",
-        "views": 25,
-        "ret_pct": 12.6
+        "views": 46,
+        "ret_pct": 19.2
       },
       {
         "source": "RELATED_VIDEO",
@@ -65,40 +85,40 @@
         "ret_pct": 24.1
       }
     ],
-    "avg_retention_pct": 55.5,
-    "watch_hours_28d": 11.7,
-    "subs_gained_28d": 16,
-    "views_28d": 2153
+    "avg_retention_pct": 62.4,
+    "watch_hours_28d": 24.9,
+    "subs_gained_28d": 28,
+    "views_28d": 4217
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "How To Spot [Comportamiento Oculto]: The Dark Psychology of [Resultado]",
-      "Never [Acción Sumisa Común]: The Dark Psychology of [Poder/Intimidación]",
-      "Why [Hábito Social Común] Destroys Your [Estatus/Respeto]"
+      "Cómo detectar [Señal Oculta] #DarkPsychology #Shorts",
+      "Nunca digas [Frase Débil]: La psicología oscura de [Concepto] #Shorts",
+      "Por qué [Acción Común] destruye tu poder #DarkPsychology #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Fondo obsidiana/oscuro con un único punto de contraste saturado (ojos intensos o mirada indirecta).",
-      "Máximo 3 palabras de impacto en tipografía bold (blanco o amarillo cianógeno), e.g., 'THEY DISRESPECT YOU'.",
-      "Primeros planos de microexpresiones de tensión facial o siluetas de dominancia para generar curiosidad morbosa."
+      "Usa rostros con expresiones de micro-expresiones o desprecio sutil en alto contraste blanco y negro.",
+      "Añade texto minimalista en rojo o blanco con máximo 3 palabras clave impactantes.",
+      "Mantén el punto focal en el centro para evitar cortes en la interfaz móvil de YouTube Shorts."
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
       "#HumanBehavior",
       "#BodyLanguage",
-      "#SocialDynamics",
-      "#MentalMastery"
+      "#Stoicism",
+      "#ObsidianMind"
     ],
     "topics_to_double_down": [
-      "Detección de desprecio encubierto, microagresiones y manipulación pasivo-agresiva.",
-      "El poder del silencio, la contención verbal y no justificarse ante los demás.",
-      "Eliminación del exceso de amabilidad ('people pleasing') y recuperación de respeto."
+      "Señales secretas de falta de respeto y dinámicas de poder ocultas",
+      "El impacto de sobre-explicarse y cómo proyectar intimidación silenciosa",
+      "Consecuencias de mostrar exceso de cuidado o empatía en entornos sociales"
     ],
     "angles_to_avoid": [
-      "Autoayuda genérica y positivismo sin la perspectiva de poder, jerarquía y fricción social.",
-      "Conceptos teóricos densos sin un gatillo visual o ejemplo conversacional aplicable de inmediato."
+      "Consejos de autoayuda genéricos y demasiado positivos sin trasfondo psicológico oscuro",
+      "Explicaciones teóricas largas sin un gancho de confrontación directa en los primeros dos segundos"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes",
-    "daily_action_summary": "Sube 1 Short diario sobre micro-desprecio puliendo el hook visual en los primeros 2s para empujar la retención sobre el 65%."
+    "daily_action_summary": "Sube 1 Short diario enfocado en dinámicas de poder ocultas manteniendo retención superior al 65%."
   }
 }
