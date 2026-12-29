@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-28T01:06:38",
+  "updated_at": "2026-12-29T01:06:28",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 46,
-  "delta_subs": 12,
-  "total_views": 5041,
-  "delta_views": 1218,
-  "video_count": 12,
+  "subscribers": 47,
+  "delta_subs": 1,
+  "total_views": 7238,
+  "delta_views": 2197,
+  "video_count": 13,
   "top_videos": [
     {
       "id": "DCTj6pytDZM",
       "title": "How To Spot Secret Disrespect #DarkPsychology #Shorts",
-      "views": 1364,
-      "likes": 37,
-      "score": 1808
+      "views": 1374,
+      "likes": 38,
+      "score": 1830
     },
     {
       "id": "pm6lWUgT3g0",
       "title": "Never Over-Explain: The Dark Psychology of Intimidation #DarkPsychology #Shorts",
-      "views": 1205,
+      "views": 1217,
       "likes": 46,
-      "score": 1757
+      "score": 1769
     },
     {
-      "id": "uAuTOcO-gbY",
-      "title": "Why caring too much destroys power #DarkPsychology #Shorts",
-      "views": 1033,
-      "likes": 32,
-      "score": 1417
+      "id": "MH3Njg0KKGk",
+      "title": "How To Spot Hidden Contempt: Dark Psychology #Shorts",
+      "views": 1125,
+      "likes": 33,
+      "score": 1521
     }
   ],
   "analytics_v2": {
@@ -34,72 +34,72 @@
     "countries": [
       {
         "country": "US",
-        "views": 3234,
-        "ret_pct": 64.8
-      },
-      {
-        "country": "IN",
-        "views": 78,
-        "ret_pct": 51.1
-      },
-      {
-        "country": "DE",
-        "views": 49,
-        "ret_pct": 82.8
+        "views": 4609,
+        "ret_pct": 65.6
       },
       {
         "country": "CA",
-        "views": 43,
-        "ret_pct": 43.2
+        "views": 129,
+        "ret_pct": 58.0
+      },
+      {
+        "country": "IN",
+        "views": 111,
+        "ret_pct": 44.2
       },
       {
         "country": "GB",
-        "views": 36,
-        "ret_pct": 52.7
+        "views": 88,
+        "ret_pct": 57.7
+      },
+      {
+        "country": "DE",
+        "views": 71,
+        "ret_pct": 65.4
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 3956,
-        "ret_pct": 65.2
+        "views": 5677,
+        "ret_pct": 65.6
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 120,
-        "ret_pct": 41.8
+        "views": 156,
+        "ret_pct": 43.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 73,
-        "ret_pct": 84.4
+        "views": 99,
+        "ret_pct": 65.1
       },
       {
         "source": "SUBSCRIBER",
-        "views": 46,
-        "ret_pct": 19.2
+        "views": 62,
+        "ret_pct": 20.6
       },
       {
-        "source": "RELATED_VIDEO",
-        "views": 11,
-        "ret_pct": 24.1
+        "source": "YT_CHANNEL",
+        "views": 23,
+        "ret_pct": 45.9
       }
     ],
-    "avg_retention_pct": 62.4,
-    "watch_hours_28d": 24.9,
-    "subs_gained_28d": 28,
-    "views_28d": 4217
+    "avg_retention_pct": 62.7,
+    "watch_hours_28d": 36.9,
+    "subs_gained_28d": 41,
+    "views_28d": 6041
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Cómo detectar [Señal Oculta] #DarkPsychology #Shorts",
-      "Nunca digas [Frase Débil]: La psicología oscura de [Concepto] #Shorts",
-      "Por qué [Acción Común] destruye tu poder #DarkPsychology #Shorts"
+      "Cómo detectar [señal oculta] + #DarkPsychology #Shorts",
+      "Nunca hagas [error social]: La psicología oscura de [concepto]",
+      "El lenguaje corporal revela: Cómo identificar [emoción] al instante"
     ],
     "thumbnail_guidelines": [
-      "Usa rostros con expresiones de micro-expresiones o desprecio sutil en alto contraste blanco y negro.",
-      "Añade texto minimalista en rojo o blanco con máximo 3 palabras clave impactantes.",
-      "Mantén el punto focal en el centro para evitar cortes en la interfaz móvil de YouTube Shorts."
+      "Usar rostros con expresiones sutiles de desprecio o microexpresiones en primer plano.",
+      "Palores de alto contraste con negro profundo, gris y un acento rojo o blanco brillante.",
+      "Textos cortos de máximo 3 palabras en fuente sans-serif gruesa y legible."
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
@@ -109,16 +109,16 @@
       "#ObsidianMind"
     ],
     "topics_to_double_down": [
-      "Señales secretas de falta de respeto y dinámicas de poder ocultas",
-      "El impacto de sobre-explicarse y cómo proyectar intimidación silenciosa",
-      "Consecuencias de mostrar exceso de cuidado o empatía en entornos sociales"
+      "Señales ocultas de desprecio y falta de respeto en conversaciones",
+      "Técnicas de intimidación y cómo no sobreexplicarse ante manipuladores",
+      "Lectura rápida de lenguaje corporal y microexpresiones faciales"
     ],
     "angles_to_avoid": [
-      "Consejos de autoayuda genéricos y demasiado positivos sin trasfondo psicológico oscuro",
-      "Explicaciones teóricas largas sin un gancho de confrontación directa en los primeros dos segundos"
+      "Consejos de autoayuda genéricos y demasiado positivos sin trasfondo psicológico",
+      "Teorías académicas largas y densas sin aplicación directa en dinámicas sociales"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
-    "estimated_monthly_usd": "$360 – $600 USD/mes",
-    "daily_action_summary": "Sube 1 Short diario enfocado en dinámicas de poder ocultas manteniendo retención superior al 65%."
+    "estimated_monthly_usd": "$430 – $720 USD/mes",
+    "daily_action_summary": "Publica 1 Short diario enfocado en microexpresiones y retén al espectador en los primeros 2s."
   }
 }
