@@ -214,9 +214,12 @@ def main() -> None:
             f"📘 GET THE OBSIDIAN FIELD MANUAL (9 Covert Manipulation Counter-Scripts + Body Language Decoding + 30-Day Drills):\n"
             f"👉 https://pablogon4.gumroad.com/l/obsidian-field-manual\n\n"
             f"🎧 Listen on Spotify: https://open.spotify.com/show/4VbStMhS49kiXYzuhmYoa7\n\n"
+            f"💼 Trade & manage crypto globally on Binance (partner link):\n"
+            f"👉 https://www.binance.com/register?ref=62934241\n\n"
             f"⏱️ CHAPTERS:\n{chapters_txt}\n\n"
             f"Master your mind, read any room, and never be outplayed again.\n"
             f"🔔 Subscribe to @ObsidianMindHQ for weekly dark psychology & behavioral mastery essays.\n\n"
+            f"Disclosure: Some links above are affiliate links (no extra cost to you). Educational content only, not financial advice.\n\n"
             f"#DarkPsychology #HumanBehavior #BodyLanguage #Stoicism #ObsidianMind{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["dark psychology", "human behavior", "body language", "stoicism", "power dynamics", "obsidian mind"]))
