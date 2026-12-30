@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29T01:06:28",
+  "updated_at": "2026-12-30T01:06:31",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 47,
-  "delta_subs": 1,
-  "total_views": 7238,
-  "delta_views": 2197,
-  "video_count": 13,
+  "subscribers": 50,
+  "delta_subs": 3,
+  "total_views": 7400,
+  "delta_views": 162,
+  "video_count": 14,
   "top_videos": [
     {
       "id": "DCTj6pytDZM",
@@ -17,16 +17,16 @@
     {
       "id": "pm6lWUgT3g0",
       "title": "Never Over-Explain: The Dark Psychology of Intimidation #DarkPsychology #Shorts",
-      "views": 1217,
+      "views": 1219,
       "likes": 46,
-      "score": 1769
+      "score": 1771
     },
     {
       "id": "MH3Njg0KKGk",
       "title": "How To Spot Hidden Contempt: Dark Psychology #Shorts",
-      "views": 1125,
-      "likes": 33,
-      "score": 1521
+      "views": 1166,
+      "likes": 34,
+      "score": 1574
     }
   ],
   "analytics_v2": {
@@ -34,72 +34,72 @@
     "countries": [
       {
         "country": "US",
-        "views": 4609,
-        "ret_pct": 65.6
+        "views": 5320,
+        "ret_pct": 66.3
       },
       {
         "country": "CA",
-        "views": 129,
-        "ret_pct": 58.0
-      },
-      {
-        "country": "IN",
-        "views": 111,
-        "ret_pct": 44.2
+        "views": 167,
+        "ret_pct": 58.7
       },
       {
         "country": "GB",
-        "views": 88,
-        "ret_pct": 57.7
+        "views": 155,
+        "ret_pct": 75.7
+      },
+      {
+        "country": "IN",
+        "views": 141,
+        "ret_pct": 60.8
       },
       {
         "country": "DE",
-        "views": 71,
-        "ret_pct": 65.4
+        "views": 90,
+        "ret_pct": 55.9
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 5677,
-        "ret_pct": 65.6
+        "views": 6766,
+        "ret_pct": 66.6
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 156,
-        "ret_pct": 43.0
+        "views": 185,
+        "ret_pct": 45.1
       },
       {
         "source": "YT_SEARCH",
-        "views": 99,
-        "ret_pct": 65.1
+        "views": 145,
+        "ret_pct": 65.8
       },
       {
         "source": "SUBSCRIBER",
-        "views": 62,
-        "ret_pct": 20.6
+        "views": 80,
+        "ret_pct": 22.4
       },
       {
         "source": "YT_CHANNEL",
-        "views": 23,
+        "views": 26,
         "ret_pct": 45.9
       }
     ],
-    "avg_retention_pct": 62.7,
-    "watch_hours_28d": 36.9,
-    "subs_gained_28d": 41,
-    "views_28d": 6041
+    "avg_retention_pct": 63.9,
+    "watch_hours_28d": 44.9,
+    "subs_gained_28d": 47,
+    "views_28d": 7229
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Cómo detectar [señal oculta] + #DarkPsychology #Shorts",
-      "Nunca hagas [error social]: La psicología oscura de [concepto]",
-      "El lenguaje corporal revela: Cómo identificar [emoción] al instante"
+      "Cómo detectar [Señal Oculta]: La psicología oscura de [Contexto]",
+      "Nunca hagas esto si quieres dominar la sala: [Concepto]",
+      "3 señales de que te están faltando al respeto en secreto"
     ],
     "thumbnail_guidelines": [
-      "Usar rostros con expresiones sutiles de desprecio o microexpresiones en primer plano.",
-      "Palores de alto contraste con negro profundo, gris y un acento rojo o blanco brillante.",
-      "Textos cortos de máximo 3 palabras en fuente sans-serif gruesa y legible."
+      "Usar rostros con microexpresiones de desprecio o superioridad en primer plano",
+      "Mantener una paleta de colores oscura, minimalista y de alto contraste (negro, gris y rojo o azul eléctrico)",
+      "Texto grande y legible de máximo 3 palabras con tipografía sans-serif agresiva"
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
@@ -109,16 +109,16 @@
       "#ObsidianMind"
     ],
     "topics_to_double_down": [
-      "Señales ocultas de desprecio y falta de respeto en conversaciones",
-      "Técnicas de intimidación y cómo no sobreexplicarse ante manipuladores",
-      "Lectura rápida de lenguaje corporal y microexpresiones faciales"
+      "Señales ocultas de falta de respeto y desprecio en conversaciones",
+      "Psicología oscura de la intimidación y el exceso de explicaciones",
+      "Lectura rápida de lenguaje corporal y dinámicas de poder social"
     ],
     "angles_to_avoid": [
-      "Consejos de autoayuda genéricos y demasiado positivos sin trasfondo psicológico",
-      "Teorías académicas largas y densas sin aplicación directa en dinámicas sociales"
+      "Consejos de autoayuda genéricos y motivacionales sin base oscura o psicológica",
+      "Tutoriales de citas o seducción superficiales alejados de la maestría mental"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
-    "estimated_monthly_usd": "$430 – $720 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario enfocado en microexpresiones y retén al espectador en los primeros 2s."
+    "estimated_monthly_usd": "$520 – $870 USD/mes",
+    "daily_action_summary": "Analiza retención por segundo en YouTube Studio y duplica el contenido sobre detección de microexpresiones y respeto."
   }
 }
