@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-31T01:06:29",
+  "updated_at": "2027-01-01T01:06:22",
   "channel": "OBSIDIAN MIND",
-  "subscribers": 55,
-  "delta_subs": 5,
-  "total_views": 7723,
-  "delta_views": 323,
-  "video_count": 14,
+  "subscribers": 65,
+  "delta_subs": 10,
+  "total_views": 9634,
+  "delta_views": 1911,
+  "video_count": 17,
   "top_videos": [
     {
       "id": "DCTj6pytDZM",
       "title": "How To Spot Secret Disrespect #DarkPsychology #Shorts",
-      "views": 1374,
+      "views": 1378,
       "likes": 38,
-      "score": 1830
+      "score": 1834
+    },
+    {
+      "id": "9SFCADmYtjc",
+      "title": "Nunca hagas esto bajo presión #DarkPsychology #Shorts",
+      "views": 1115,
+      "likes": 58,
+      "score": 1811
     },
     {
       "id": "pm6lWUgT3g0",
       "title": "Never Over-Explain: The Dark Psychology of Intimidation #DarkPsychology #Shorts",
-      "views": 1220,
+      "views": 1224,
       "likes": 46,
-      "score": 1772
-    },
-    {
-      "id": "MH3Njg0KKGk",
-      "title": "How To Spot Hidden Contempt: Dark Psychology #Shorts",
-      "views": 1186,
-      "likes": 35,
-      "score": 1606
+      "score": 1776
     }
   ],
   "analytics_v2": {
@@ -34,8 +34,8 @@
     "countries": [
       {
         "country": "US",
-        "views": 5369,
-        "ret_pct": 66.3
+        "views": 5617,
+        "ret_pct": 67.7
       },
       {
         "country": "GB",
@@ -61,23 +61,23 @@
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 6864,
-        "ret_pct": 66.8
+        "views": 7149,
+        "ret_pct": 67.6
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 185,
-        "ret_pct": 45.0
+        "views": 187,
+        "ret_pct": 44.7
       },
       {
         "source": "YT_SEARCH",
-        "views": 168,
-        "ret_pct": 65.5
+        "views": 177,
+        "ret_pct": 66.5
       },
       {
         "source": "SUBSCRIBER",
-        "views": 101,
-        "ret_pct": 23.0
+        "views": 122,
+        "ret_pct": 18.5
       },
       {
         "source": "YT_CHANNEL",
@@ -85,21 +85,21 @@
         "ret_pct": 49.1
       }
     ],
-    "avg_retention_pct": 63.7,
-    "watch_hours_28d": 46.2,
-    "subs_gained_28d": 50,
-    "views_28d": 7394
+    "avg_retention_pct": 64.0,
+    "watch_hours_28d": 48.7,
+    "subs_gained_28d": 53,
+    "views_28d": 7715
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "How To Spot [Micro-Señal Oculta]: Dark Psychology",
-      "Never [Acción Común]: The Dark Psychology of [Concepto]",
-      "How To Read [Comportamiento]: Body Language Secrets"
+      "How To Spot [Acción Oculta] #DarkPsychology #Shorts",
+      "Never [Verbo Fuerte]: The Dark Psychology of [Concepto] #Shorts",
+      "The Hidden Power of [Técnica de Dominio] #DarkPsychology #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar rostros con expresiones de desprecio o micro-expresiones sutiles en alto contraste",
-      "Palores oscuros (negro/gris) con un solo elemento resaltado en rojo o blanco brillante",
-      "Texto ultra corto de máximo 3 palabras con tipografía sans-serif gruesa y limpia"
+      "Usar alto contraste con colores oscuros y detalles en rojo o amarillo neón",
+      "Primeros planos de rostros con microexpresiones ambiguas o miradas penetrantes",
+      "Texto grande y minimalista (máx 3 palabras) que genere intriga instantánea"
     ],
     "recommended_hashtags": [
       "#DarkPsychology",
@@ -109,16 +109,16 @@
       "#ObsidianMind"
     ],
     "topics_to_double_down": [
-      "Detección de micro-expresiones y desprecio oculto en conversaciones",
-      "Tácticas de intimidación silenciosa y el poder de no over-explain",
-      "Dinámicas de poder y juego psicológico en interacciones sociales"
+      "Señales ocultas de falta de respeto y desprecio",
+      "Psicología oscura para dejar de sobreexplicarse",
+      "Lectura rápida de lenguaje corporal bajo presión"
     ],
     "angles_to_avoid": [
-      "Consejos genéricos de autoayuda o motivación superficial sin base oscura/analítica",
-      "Tutoriales largos de lenguaje corporal básico sin un gancho de psicología social"
+      "Contenido multilingüe mezclado (como el short en español que rompe la retención en audiencia US/UK)",
+      "Consejos genéricos de superación personal sin el gancho de psicología oscura"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
-    "estimated_monthly_usd": "$530 – $890 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario enfocado en micro-señales ocultas y mantén la retención sobre el 65%."
+    "estimated_monthly_usd": "$560 – $930 USD/mes",
+    "daily_action_summary": "Publica 1 Short diario en inglés estricto enfocado en dinámicas de poder y elimina cualquier contenido en otro idioma."
   }
 }
